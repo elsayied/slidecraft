@@ -89,7 +89,7 @@ jobs:
         run: npx tauri android init --ci
 
       - name: Build Android App (APK)
-        run: npx tauri android build --apk
+        run: npx tauri android build --apk --debug
         env:
           NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
 
@@ -97,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-artifacts
-          path: src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk
+          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
 
   publish:
     name: Publish Github Release
